@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "portal-randomizer",
+	"version": "${version}",
+	"name": "Portal Randomizer",
+	"description": "Changes the End Portal to require a set of 12 random items instead of Eyes of Ender!",
+	"authors": [
+		"hisui"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"accessWidener": "portal-randomizer.classtweaker",
+	"license": "CC0-1.0",
+	"icon": "assets/portal-randomizer/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"live.hisui.portalrandomizer.PortalRandomizer"
+		],
+		"fabric-datagen": [
+			"live.hisui.portalrandomizer.client.DataGenerator"
+		]
+	},
+	"mixins": [
+		"portal-randomizer.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.2",
+		"minecraft": "~1.21.8",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

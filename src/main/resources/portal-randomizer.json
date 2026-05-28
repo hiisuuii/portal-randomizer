@@ -1,0 +1,18 @@
+{
+	"required": true,
+	"package": "live.hisui.portalrandomizer.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"EnderEyeItemMixin",
+		"EndPortalGenerationMixin",
+		"ItemDisplaySpinMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	},
+	"mixinextras": {
+		"minVersion": "0.5.4"}
+}
