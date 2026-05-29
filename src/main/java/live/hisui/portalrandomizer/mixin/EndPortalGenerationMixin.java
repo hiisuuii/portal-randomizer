@@ -11,6 +11,7 @@ import live.hisui.portalrandomizer.PortalRandomizer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.EntityType;
@@ -61,13 +62,16 @@ public abstract class EndPortalGenerationMixin extends StrongholdPieces.Strongho
         if(chunkPos.equals(new ChunkPos(blockPos))){
 //            PortalRandomizer.LOGGER.debug("BlockPos {} falls within chunk at {}", blockPos, chunkPos);
             ChunkAccess chunkAccess = worldGenLevel.getChunk(blockPos);
-            Map<BlockPos, Holder<Item>> map = chunkAccess.getAttachedOrElse(PortalRandomizer.PORTAL_FRAME_ITEM, new HashMap<>());
+            Map<BlockPos, ResourceLocation> map = chunkAccess.getAttachedOrElse(PortalRandomizer.PORTAL_FRAME_ITEM, new HashMap<>());
 
             Holder<Item> holder;
             do {
                 holder = BuiltInRegistries.ITEM.getRandom(RandomSource.create()).get();
             } while(holder.is(PortalRandomizer.INVALID));
-            map.put(blockPos, holder);
+
+            ResourceLocation itemId =
+                    BuiltInRegistries.ITEM.getKey(holder.value());
+            map.put(blockPos, itemId);
             chunkAccess.setAttached(PortalRandomizer.PORTAL_FRAME_ITEM, map);
 //            PortalRandomizer.LOGGER.debug("Data attached to chunk ({}): {}", chunkPos, chunkAccess.getAttached(PortalRandomizer.PORTAL_FRAME_ITEM));
             var centered = blockPos.getCenter();
